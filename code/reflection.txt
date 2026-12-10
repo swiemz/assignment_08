@@ -1,12 +1,16 @@
-Write your reflection here.
+This assignment was a test of how to filter, label, and infer from various data points 
+as well as how to graph them using different plots. I enjoyed this lab and learning how
+to create my own rule-based classifications through clasify.py and features.py to raise
+the labeling scores. I also enjoyed working with various plots, like the heatmap, violin
+plot, and especially the interactive map, which is indeed super helpful for the problem
+at hand. Being able to create something that maps something like customers in an area, and to 
+classify your customers by why they most likely are visiting based on data points that don't
+even have that detail through feature engineering, is super helpful for any company looking to expand their presence and
+understand their customer base without relying on their customers to give up those details.
+I plan to apply all of the skills needed in this assignment to my upcoming project. I think that
+I will try and continue thinking outside the box when thinking about how to construct well-thought out
+rules that alter how my pipeline labels my data. While my scorer will never be perfect, as we 
+say in the "where members live" map, which fails to take into account that people are commuting
+to work or buy coffee near their office, there are definitely ways to edit and make it as 
+reputable as possible.
 
-See reflection.md for what makes a good reflection — be specific, use the
-terminology from this assignment (heatmap, violin plot, interactive chart, hover,
-Folium marker, popup, choropleth, GeoJSON, polygon, spatial join,
-point-in-polygon, coordinate reference system, projection, centroid, haversine
-distance, feature engineering, rule-based classification, validation set,
-agreement, anchor, site score), and make it actionable.
-
-Two questions to answer along the way:
-- Why does the "where members live" map point to the wrong place?
-- What can't this data tell you? (Think about the members who live in Clay.)
