@@ -46,13 +46,18 @@ def add_features(orders: pd.DataFrame, customers: pd.DataFrame,
 
     visits["hour"] = visits["timestamp"].dt.hour + visits["timestamp"].dt.minute / 60
     visits["weekday"] = visits["timestamp"].dt.dayofweek < 5
+    visits["month"] = visits["timestamp"].dt.month
     visits["has_work"] = visits["work_lat"].notna()
 
     visits["d_home"] = haversine_km(visits["home_lat"], visits["home_lon"],
                                     visits["shop_lat"], visits["shop_lon"])
     visits["d_work"] = haversine_km(visits["work_lat"], visits["work_lon"],
                                     visits["shop_lat"], visits["shop_lon"])
-    commute = haversine_km(visits["home_lat"], visits["home_lon"],
-                           visits["work_lat"], visits["work_lon"])
-    visits["detour"] = visits["d_home"] + visits["d_work"] - commute
+    visits["commute_km"] = haversine_km(visits["home_lat"], visits["home_lon"],
+                                        visits["work_lat"], visits["work_lon"])
+    visits["detour"] = visits["d_home"] + visits["d_work"] - visits["commute_km"]
+    visits["detour_ratio"] = visits["detour"] / visits["commute_km"].where(
+        visits["commute_km"] > 0
+    )
+    visits["shop_visits"] = visits.groupby(["customer_id", "shop"])["shop"].transform("size")
     return visits
