@@ -59,5 +59,7 @@ def add_features(orders: pd.DataFrame, customers: pd.DataFrame,
     visits["detour_ratio"] = visits["detour"] / visits["commute_km"].where(
         visits["commute_km"] > 0
     )
-    visits["shop_visits"] = visits.groupby(["customer_id", "shop"])["shop"].transform("size")
+    visits["shop_visits"] = visits.groupby(
+        ["customer_id", "shop"]
+    )["shop"].transform("size")
     return visits
