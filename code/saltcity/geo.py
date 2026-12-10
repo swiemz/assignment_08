@@ -57,7 +57,9 @@ def points_in_zips(frame: pd.DataFrame, lat: str, lon: str,
     points = gpd.GeoDataFrame(
         rows, geometry=gpd.points_from_xy(rows[lon], rows[lat]), crs=LATLON_CRS
     )
-    joined = gpd.sjoin(points, zips[["zip", "geometry"]], how="left", predicate="within")
+    joined = gpd.sjoin(
+        points, zips[["zip", "geometry"]], how="left", predicate="within"
+    )
     joined = joined[~joined.index.duplicated()]  # a point on a border can match 2 ZIPs
     return joined["zip"].reindex(frame.index)
 
