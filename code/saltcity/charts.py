@@ -115,7 +115,6 @@ def make_shop_map(shops: pd.DataFrame, orders: pd.DataFrame) -> folium.Map:
     return fmap
 
 
-
 def make_choropleth(zips: gpd.GeoDataFrame, table: pd.DataFrame, column: str,
                     title: str, shops: pd.DataFrame | None = None) -> go.Figure:
     """A choropleth map: each ZIP filled by `table[column]` (ZIPs missing from
